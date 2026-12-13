@@ -13,19 +13,19 @@
    and isMobile() in the script must stay in step.
    ========================================================================== */
 
-@font-face { font-family:'Spectral'; font-style:normal; font-weight:300; font-display:swap; src:url('assets/fonts/spectral-300.woff2') format('woff2'); }
-@font-face { font-family:'Spectral'; font-style:italic; font-weight:300; font-display:swap; src:url('assets/fonts/spectral-300-italic.woff2') format('woff2'); }
-@font-face { font-family:'Spectral'; font-style:normal; font-weight:400; font-display:swap; src:url('assets/fonts/spectral-400.woff2') format('woff2'); }
-@font-face { font-family:'Spectral'; font-style:italic; font-weight:400; font-display:swap; src:url('assets/fonts/spectral-400-italic.woff2') format('woff2'); }
-@font-face { font-family:'Satoshi'; font-style:normal; font-weight:400; font-display:swap; src:url('assets/fonts/satoshi-400.woff2') format('woff2'); }
-@font-face { font-family:'Satoshi'; font-style:normal; font-weight:500; font-display:swap; src:url('assets/fonts/satoshi-500.woff2') format('woff2'); }
-@font-face { font-family:'Satoshi'; font-style:normal; font-weight:700; font-display:swap; src:url('assets/fonts/satoshi-700.woff2') format('woff2'); }
+@font-face { font-family:'Spectral'; font-style:normal; font-weight:300; font-display:swap; src:url('fonts/spectral-300.woff2') format('woff2'); }
+@font-face { font-family:'Spectral'; font-style:italic; font-weight:300; font-display:swap; src:url('fonts/spectral-300-italic.woff2') format('woff2'); }
+@font-face { font-family:'Spectral'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/spectral-400.woff2') format('woff2'); }
+@font-face { font-family:'Spectral'; font-style:italic; font-weight:400; font-display:swap; src:url('fonts/spectral-400-italic.woff2') format('woff2'); }
+@font-face { font-family:'Satoshi'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/satoshi-400.woff2') format('woff2'); }
+@font-face { font-family:'Satoshi'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/satoshi-500.woff2') format('woff2'); }
+@font-face { font-family:'Satoshi'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/satoshi-700.woff2') format('woff2'); }
 
 /* The spec asks for Silkscreen on window chrome. It is a Google Fonts face and this
    repo has no CDN dependency by rule, so chrome runs on the system pixel-ish mono
    stack below. To adopt Silkscreen properly, drop a woff2 into assets/fonts/ and
    uncomment this — no other change is needed, --font-chrome is used everywhere.
-@font-face { font-family:'Silkscreen'; font-style:normal; font-weight:400; font-display:swap; src:url('assets/fonts/silkscreen-400.woff2') format('woff2'); }
+@font-face { font-family:'Silkscreen'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/silkscreen-400.woff2') format('woff2'); }
 */
 
 :root {
@@ -50,9 +50,9 @@
   --veil:        rgba(245,243,237,.66);
   --logo-invert: 0;
 
-  /* Accents. Contrast is load-bearing here: 10px chrome labels must clear 4.5:1
-     against their own bar, which is why coral and yellow take ink text and only
-     blue and teal take white. --on-* encode that; do not swap them. */
+  /* Accents. Contrast is load-bearing here: chrome labels (11px and up) must
+     clear 4.5:1 against their own bar, which is why coral and yellow take ink
+     text and only blue and teal take white. --on-* encode that; do not swap them. */
   --coral:  #ff5d3b;  --on-coral:  #1F1F1F;
   --teal:   #146b58;  --on-teal:   #FFFFFF;
   /* Rhythm Deck's own accent, and Minesweeper's eight numerals. The numerals
@@ -180,7 +180,7 @@ img { max-width: 100%; display: block; }
 .mb-drop button:focus-visible, .mb-drop a:focus-visible { background: var(--ink); color: var(--page); outline: none; }
 .mb-drop [aria-disabled="true"] { color: var(--hairline); cursor: default; }
 .mb-drop [aria-disabled="true"]:hover { background: none; color: var(--hairline); }
-.mb-hint { margin-left: auto; color: var(--body); font-size: 10px; }
+.mb-hint { margin-left: auto; color: var(--body); font-size: 11px; }
 .mb-drop button:hover .mb-hint, .mb-drop a:hover .mb-hint,
 .mb-drop button:focus-visible .mb-hint { color: var(--page); }
 /* The tick keeps its column whether or not it is showing, so the label does
@@ -253,13 +253,13 @@ img { max-width: 100%; display: block; }
   aspect-ratio: 1; background: var(--ink); border: 2px solid var(--ink); padding: 2px;
 }
 .puzzle button {
-  border: 0; padding: 0; cursor: pointer; background-image: url("assets/img/about-portrait.jpg");
+  border: 0; padding: 0; cursor: pointer; background-image: url("img/about-portrait.jpg");
   background-size: 400% 400%; image-rendering: auto;
   box-shadow: inset 1px 1px 0 rgba(255,255,255,.35), inset -1px -1px 0 rgba(0,0,0,.35);
 }
 .puzzle button:focus-visible { outline: 2px solid var(--coral); outline-offset: -2px; }
 .puzzle .puzzle-gap { background: var(--surface-2); cursor: default; box-shadow: none; }
-.puzzle.is-solved .puzzle-gap { background-image: url("assets/img/about-portrait.jpg"); background-size: 400% 400%; }
+.puzzle.is-solved .puzzle-gap { background-image: url("img/about-portrait.jpg"); background-size: 400% 400%; }
 .puzzle.is-solved button { box-shadow: none; }
 .puzzle-moves { font-family: var(--font-chrome); font-size: 14px; color: var(--ink); min-width: 32px; }
 
@@ -433,13 +433,13 @@ img { max-width: 100%; display: block; }
    stay short enough to clear the bottom of a laptop screen — the desk does
    not scroll, so an icon below the fold is an icon nobody can reach. */
 .icon-col-label {
-  margin: 0 0 -2px; font-family: var(--font-chrome); font-size: 9px;
+  margin: 0 0 -2px; font-family: var(--font-chrome); font-size: 11px;
   letter-spacing: .12em; text-transform: uppercase; color: #fff; text-align: center;
 }
 .icon {
   width: 88px; padding: 4px; border: 0; background: none; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .04em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .04em;
   color: #fff; text-align: center; line-height: 1.35;
 }
 /* Program icons, not glyphs: each one illustrates its own window, drawn flat
@@ -489,18 +489,27 @@ img { max-width: 100%; display: block; }
   cursor: grab; user-select: none; touch-action: none;
 }
 .win-bar:active { cursor: grabbing; }
+/* The square stays 13px, the way a classic close box looks. The button itself
+   is 24px so a click or a tap lands, including with a mouse that is not
+   perfectly on the ink. */
 .win-close {
-  flex: 0 0 auto; width: 13px; height: 13px; padding: 0; cursor: pointer;
+  position: relative; flex: 0 0 auto; width: 24px; height: 24px; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+}
+.win-close::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px;
+  transform: translate(-50%, -50%); pointer-events: none;
   border: 1.5px solid var(--ink); background: var(--page);
 }
-.win-close:hover { background: var(--ink); }
+.win-close:hover::before, .win-close:focus-visible::before { background: var(--ink); }
+.win-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .win-title {
   margin: 0 auto; padding: 1px 9px; background: var(--page);
-  font-family: var(--font-chrome); font-size: 11px; font-weight: 700;
+  font-family: var(--font-chrome); font-size: 12px; font-weight: 700;
   letter-spacing: .06em; color: var(--ink); white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
-.win-bar .spacer { flex: 0 0 13px; }
+.win-bar .spacer { flex: 0 0 24px; }
 
 /* Typed windows swap the striped bar for a solid category colour. */
 .win[data-cat="work"]   .win-bar { background: var(--coral);  }
@@ -511,7 +520,10 @@ img { max-width: 100%; display: block; }
 .win[data-cat="beyond"] .win-title { background: var(--yellow); color: var(--on-yellow); }
 .win[data-cat="gallery"] .win-bar { background: var(--blue); }
 .win[data-cat="gallery"] .win-title { background: var(--blue); color: var(--on-blue); }
-.win[data-cat] .win-close { background: var(--page); }
+.win[data-cat] .win-close { background: transparent; }
+.win[data-cat] .win-close::before { background: var(--page); }
+.win[data-cat] .win-close:hover::before,
+.win[data-cat] .win-close:focus-visible::before { background: var(--ink); }
 
 .win-body {
   flex: 1 1 auto; overflow: auto; overscroll-behavior: contain;
@@ -634,7 +646,7 @@ img { max-width: 100%; display: block; }
 
 .eyebrow {
   margin: 0 0 6px; font-family: var(--font-chrome);
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--body);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--body);
 }
 .win-body h1 {
   margin: 0 0 12px; font-family: var(--font-display); font-weight: 300;
@@ -660,13 +672,13 @@ img { max-width: 100%; display: block; }
 /* Must not repaint buttons: this selector outranks .btn-primary, so without the
    :not() an <a class="btn btn-primary"> renders ink text on an ink fill and reads
    as a blank black slab until hover. */
-.win-body a:not(.btn):not(.row) { color: var(--ink); text-underline-offset: 3px; }
-.win-body a:not(.btn):not(.row):hover { color: var(--body); }
+.win-body a:not(.btn):not(.row):not(.enlarge) { color: var(--ink); text-underline-offset: 3px; }
+.win-body a:not(.btn):not(.row):not(.enlarge):hover { color: var(--body); }
 
 .status-pill {
   display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px;
   padding: 4px 10px; border: 1px solid var(--hairline); background: var(--surface);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .08em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--body);
 }
 .status-pill .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
@@ -677,7 +689,7 @@ img { max-width: 100%; display: block; }
 
 .trained { margin-top: 1.1rem; }
 .trained .label {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .12em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .12em;
   text-transform: uppercase; color: var(--body);
 }
 .trained-list {
@@ -745,7 +757,7 @@ img { max-width: 100%; display: block; }
   display: grid; grid-template-columns: 12px 68px minmax(0,1fr) 96px 104px; gap: 12px;
   align-items: center; padding: 5px 8px; background: var(--surface-2);
   border-bottom: 1px solid var(--ink);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--body);
 }
 .row {
@@ -772,14 +784,14 @@ img { max-width: 100%; display: block; }
 .row-name { font-weight: 700; color: var(--ink); font-size: .9rem; }
 .row-name small { display: block; font-weight: 400; font-size: .78rem; color: var(--body); }
 .row-kind, .row-where {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em;
   text-transform: uppercase; color: var(--body);
 }
 .rows-note {
   margin: .9rem 0 0; font-size: .78rem; color: var(--body);
 }
 .rows-group {
-  margin: 1.4rem 0 .4rem; font-family: var(--font-chrome); font-size: 10px;
+  margin: 1.4rem 0 .4rem; font-family: var(--font-chrome); font-size: 11px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--body);
 }
 
@@ -793,7 +805,7 @@ img { max-width: 100%; display: block; }
   background: var(--surface-2); border: 1px solid var(--hairline);
 }
 .doc-meta dt {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--body); margin-bottom: 2px;
 }
 .doc-meta dd { margin: 0; font-size: .85rem; color: var(--ink); }
@@ -812,6 +824,32 @@ img { max-width: 100%; display: block; }
 .doc-hero { width: 100%; border: 1px solid var(--ink); margin-bottom: 1.2rem; background: var(--surface-2); }
 .doc-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1.2rem 0; }
 .doc-gallery img { width: 100%; border: 1px solid var(--ink); }
+/* Case-study figures open larger. The link is the hit target; the label is
+   for the accessible name and stays off screen. */
+.enlarge { display: block; position: relative; cursor: zoom-in; color: inherit; text-decoration: none; }
+.enlarge:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.enlarge-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.cs-summary { margin: .2rem 0 1.3rem; }
+.cs-summary .cs-lead { margin: 0 0 .85rem; color: var(--ink); }
+.cs-summary .doc-meta { margin: 0; }
+.cs-next { margin-top: 1.8rem; }
+.lightbox {
+  width: min(1100px, calc(100vw - 28px)); max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 2px solid var(--ink);
+  background: var(--page); color: var(--ink); box-shadow: 5px 5px 0 var(--shadow);
+}
+.lightbox::backdrop { background: rgba(31, 31, 31, .72); }
+.lightbox .win-bar { cursor: default; }
+.lightbox-fig { margin: 0; padding: 12px 14px 16px; overflow: auto; max-height: calc(100dvh - 70px); }
+.lightbox-fig img {
+  display: block; width: auto; max-width: 100%; height: auto;
+  max-height: calc(100dvh - 140px); margin: 0 auto; object-fit: contain;
+  border: 1px solid var(--ink); background: var(--surface-2);
+}
+.lightbox-fig figcaption { margin: .65rem 0 0; font-size: .85rem; color: var(--body); }
 .doc-quote {
   margin: 1.2rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--coral);
   font-family: var(--font-display); font-style: italic; font-weight: 300;
@@ -828,7 +866,7 @@ img { max-width: 100%; display: block; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
   padding: 7px 13px; border: 2px solid var(--ink); background: var(--page);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--ink); text-decoration: none;
   box-shadow: 3px 3px 0 var(--shadow);
 }
@@ -894,7 +932,13 @@ img { max-width: 100%; display: block; }
 .b-body { padding: 12px 14px 15px; }
 .b-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 5px; }
 .beyond .b-num { font-family: var(--font-chrome); font-size: 11px; color: var(--body); }
-.beyond .b-meta { margin: 0; font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--body); }
+.beyond .b-meta { margin: 0; font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--body); }
+/* These are h3s so the outline does not jump from the section h2 to an h4.
+   They keep the card-title look the h4 rule used to give them. */
+.beyond h3 {
+  margin: 0 0 3px; font-size: .95rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; padding: 0; border: 0; color: var(--ink);
+}
 .b-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: .5rem 0 0; padding: 0; }
 /* No `.b-tags li` rule on purpose: it would be specificity 0-1-1 and quietly
    outrank .b-tag (0-1-0) on every `<li class="b-tag">`. A bare <li> needs no
@@ -1275,15 +1319,15 @@ img { max-width: 100%; display: block; }
     width: auto !important;
   }
   .win[data-modal] .win-bar { position: sticky; top: 0; z-index: 2; }
-  /* The close box stays 13px to look right, but a thumb needs 44px. */
+  /* The drawn box is 13px inside a 24px button. The extra inset is for a thumb. */
   .win[data-modal] .win-close { position: relative; }
-  .win[data-modal] .win-close::after { content: ""; position: absolute; inset: -16px; }
+  .win[data-modal] .win-close::after { content: ""; position: absolute; inset: -12px; }
 
   .mobile-back {
     display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px;
     min-height: 44px; border: 0; border-bottom: 2px solid var(--ink);
     background: var(--surface-2); cursor: pointer;
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--ink);
   }
 

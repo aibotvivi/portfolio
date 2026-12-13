@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
     padding: 0 16px; height: var(--menubar-h); border-bottom: 2px solid var(--ink);
     background: var(--surface-2);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   }
   .page-bar a { color: var(--ink); text-decoration: none; }
   .page-bar a:hover { text-decoration: underline; }
@@ -63,7 +63,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .page-foot {
     max-width: 760px; margin: 0 auto; padding: 22px 24px 60px;
     border-top: 1px solid var(--hairline);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em; color: var(--body);
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em; color: var(--body);
   }
   .page-foot a { color: var(--ink); }
 </style>
@@ -99,7 +99,71 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="doc-links"><a class="btn btn-primary" href="https://aibotvivi.github.io/wavesbychin-site/?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=lab&amp;utm_content=case-study" target="_blank" rel="noopener noreferrer">Open the site <span class="arrow" aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/aibotvivi/wavesbychin-site" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></div>
   </div>
 </main>
-<footer class="page-foot">
+<!-- lightbox:start -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <div class="win-bar">
+    <button type="button" class="win-close" data-lightbox-close aria-label="Close enlarged image"></button>
+    <span class="win-title">Image</span>
+    <span class="spacer" aria-hidden="true"></span>
+  </div>
+  <figure class="lightbox-fig">
+    <img alt="" data-lightbox-img>
+    <figcaption data-lightbox-cap hidden></figcaption>
+  </figure>
+</dialog>
+<script>
+/* Click a case-study figure to see it larger. Esc and the close box dismiss
+   it; the native dialog traps focus. Without this script the same pictures
+   are ordinary images. */
+(function () {
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || typeof dlg.showModal !== 'function') { return; }
+  var pic = dlg.querySelector('[data-lightbox-img]');
+  var cap = dlg.querySelector('[data-lightbox-cap]');
+  var last = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.doc-figure img, .doc-gallery img, img.doc-hero'), function (el) {
+    if (el.closest('a.enlarge') || el.closest('#lightbox')) { return; }
+    var a = document.createElement('a');
+    a.className = 'enlarge';
+    a.href = el.getAttribute('src');
+    var label = document.createElement('span');
+    label.className = 'enlarge-label';
+    label.textContent = 'Enlarge';
+    el.parentNode.insertBefore(a, el);
+    a.appendChild(label);
+    a.appendChild(el);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.enlarge');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    var img = a.querySelector('img');
+    if (!img) { return; }
+    e.preventDefault();
+    last = a;
+    pic.src = img.currentSrc || img.src;
+    pic.alt = img.alt || '';
+    var figure = a.closest('figure');
+    var fc = figure && figure.querySelector('figcaption');
+    var text = fc ? fc.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!text) { text = img.alt || ''; }
+    cap.textContent = text;
+    cap.hidden = !text;
+    dlg.showModal();
+  });
+
+  dlg.querySelector('[data-lightbox-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+  dlg.addEventListener('close', function () {
+    pic.removeAttribute('src');
+    if (last) {
+      try { last.focus({ preventScroll: true }); } catch (err) { last.focus(); }
+    }
+  });
+}());
+</script>
+<!-- lightbox:end --><footer class="page-foot">
   This page is also a window on the desktop —
   <a href="../../#lab/wavesbychin">open Wavesbychin there →</a>
 </footer>

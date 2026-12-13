@@ -38,7 +38,12 @@ style = re.search(r'<style>(.*?)</style>', src, re.S)
 if not style:
     sys.exit('no <style> block in index.html')
 (ROOT / 'assets').mkdir(exist_ok=True)
-(ROOT / 'assets' / 'site.css').write_text(style.group(1).strip() + '\n', encoding='utf-8')
+# The stylesheet moves from index.html into assets/site.css, so urls that were
+# relative to the document (assets/fonts/…) have to drop that prefix or every
+# generated page requests assets/assets/fonts and the type never arrives.
+css = style.group(1).strip() + '\n'
+css = css.replace("url('assets/", "url('").replace('url("assets/', 'url("')
+(ROOT / 'assets' / 'site.css').write_text(css, encoding='utf-8')
 
 # the analytics tags, taken from the page so the two cannot drift apart
 tags = re.findall(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->'
@@ -89,7 +94,14 @@ def text_of(markup):
 
 
 def summarise(body, title):
-    for m in re.finditer(r'<p(?![^>]*class="eyebrow")[^>]*>(.*?)</p>', body, re.S):
+    # A case-study summary leads with the description. Without this, the first
+    # long paragraph is often the one-line brief ("Create a white label wallet…").
+    pinned = re.search(r'<p[^>]*class="[^"]*\bcs-lead\b[^"]*"[^>]*>(.*?)</p>', body, re.S)
+    if pinned:
+        t = text_of(pinned.group(1))
+        if len(t) > 40:
+            return (t[:152].rsplit(' ', 1)[0] + '…') if len(t) > 155 else t
+    for m in re.finditer(r'<p(?![^>]*class="[^"]*\b(?:eyebrow|doc-sub)\b)[^>]*>(.*?)</p>', body, re.S):
         t = text_of(m.group(1))
         if len(t) > 40:
             return (t[:152].rsplit(' ', 1)[0] + '…') if len(t) > 155 else t
@@ -188,7 +200,7 @@ PAGE_CSS = """
     position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
     padding: 0 16px; height: var(--menubar-h); border-bottom: 2px solid var(--ink);
     background: var(--surface-2);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   }
   .page-bar a { color: var(--ink); text-decoration: none; }
   .page-bar a:hover { text-decoration: underline; }
@@ -198,7 +210,7 @@ PAGE_CSS = """
   .page-foot {
     max-width: 760px; margin: 0 auto; padding: 22px 24px 60px;
     border-top: 1px solid var(--hairline);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em; color: var(--body);
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em; color: var(--body);
   }
   .page-foot a { color: var(--ink); }
 """
@@ -242,13 +254,21 @@ TEMPLATE = """<!DOCTYPE html>
 {body}
   </div>
 </main>
-{signup}<footer class="page-foot">
+{signup}{lightbox}<footer class="page-foot">
   This page is also a window on the desktop —
   <a href="{up}#{slug}">open {title} there →</a>
 </footer>
 </body>
 </html>
 """
+
+lightbox = re.search(r'<!-- lightbox:start -->.*?<!-- lightbox:end -->', src, re.S)
+if not lightbox:
+    sys.exit('could not find the lightbox block in index.html')
+
+# Toy pages stay generated — they are how those windows are addressed — but
+# they are not portfolio pages, so they stay out of the sitemap.
+SITEMAP_SKIP = {'games', 'paint', 'trash', 'screensaver', 'photo-booth'}
 
 written = []
 for wid, w in sorted(windows.items(), key=lambda kv: kv[1]['slug']):
@@ -267,12 +287,13 @@ for wid, w in sorted(windows.items(), key=lambda kv: kv[1]['slug']):
         card=SITE + 'assets/img/og-card.jpg',
         page_css=PAGE_CSS, body=body,
         signup=signup_script() if 'data-signup' in body else '',
+        lightbox=lightbox.group(0),
     ), encoding='utf-8')
     written.append((slug, len(text_of(w['body']).split())))
 
 # ---------------------------------------------------------------- sitemap
 urls = [(SITE, '1.0'), (SITE + 'photography.html', '0.4')]
-urls += [(SITE + s + '/', '0.3' if s in APPS else '0.7') for s, _ in written]
+urls += [(SITE + s + '/', '0.3' if s in APPS else '0.7') for s, _ in written if s not in SITEMAP_SKIP]
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

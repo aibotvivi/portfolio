@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
     padding: 0 16px; height: var(--menubar-h); border-bottom: 2px solid var(--ink);
     background: var(--surface-2);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   }
   .page-bar a { color: var(--ink); text-decoration: none; }
   .page-bar a:hover { text-decoration: underline; }
@@ -63,7 +63,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .page-foot {
     max-width: 760px; margin: 0 auto; padding: 22px 24px 60px;
     border-top: 1px solid var(--hairline);
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em; color: var(--body);
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em; color: var(--body);
   }
   .page-foot a { color: var(--ink); }
 </style>
@@ -86,7 +86,71 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div>
 </main>
-<footer class="page-foot">
+<!-- lightbox:start -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <div class="win-bar">
+    <button type="button" class="win-close" data-lightbox-close aria-label="Close enlarged image"></button>
+    <span class="win-title">Image</span>
+    <span class="spacer" aria-hidden="true"></span>
+  </div>
+  <figure class="lightbox-fig">
+    <img alt="" data-lightbox-img>
+    <figcaption data-lightbox-cap hidden></figcaption>
+  </figure>
+</dialog>
+<script>
+/* Click a case-study figure to see it larger. Esc and the close box dismiss
+   it; the native dialog traps focus. Without this script the same pictures
+   are ordinary images. */
+(function () {
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || typeof dlg.showModal !== 'function') { return; }
+  var pic = dlg.querySelector('[data-lightbox-img]');
+  var cap = dlg.querySelector('[data-lightbox-cap]');
+  var last = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.doc-figure img, .doc-gallery img, img.doc-hero'), function (el) {
+    if (el.closest('a.enlarge') || el.closest('#lightbox')) { return; }
+    var a = document.createElement('a');
+    a.className = 'enlarge';
+    a.href = el.getAttribute('src');
+    var label = document.createElement('span');
+    label.className = 'enlarge-label';
+    label.textContent = 'Enlarge';
+    el.parentNode.insertBefore(a, el);
+    a.appendChild(label);
+    a.appendChild(el);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.enlarge');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    var img = a.querySelector('img');
+    if (!img) { return; }
+    e.preventDefault();
+    last = a;
+    pic.src = img.currentSrc || img.src;
+    pic.alt = img.alt || '';
+    var figure = a.closest('figure');
+    var fc = figure && figure.querySelector('figcaption');
+    var text = fc ? fc.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!text) { text = img.alt || ''; }
+    cap.textContent = text;
+    cap.hidden = !text;
+    dlg.showModal();
+  });
+
+  dlg.querySelector('[data-lightbox-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+  dlg.addEventListener('close', function () {
+    pic.removeAttribute('src');
+    if (last) {
+      try { last.focus({ preventScroll: true }); } catch (err) { last.focus(); }
+    }
+  });
+}());
+</script>
+<!-- lightbox:end --><footer class="page-foot">
   This page is also a window on the desktop —
   <a href="../#screensaver">open Display Properties — Screen Saver there →</a>
 </footer>
