@@ -37,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" content="Portfolio of Vivien Chin, Senior Product Designer in London — fintech, enterprise systems and AI-driven design.">
 <meta name="twitter:image" content="https://aibotvivi.github.io/portfolio/assets/img/og-card.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Vivien Chin","givenName":"Vivien","familyName":"Chin","jobTitle":"Senior Product Designer","worksFor":{"@type":"Organization","name":"JP Morgan & Chase"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"url":"https://aibotvivi.github.io/portfolio/","image":"https://aibotvivi.github.io/portfolio/assets/img/about-portrait.jpg","sameAs":["https://www.linkedin.com/in/chincc"],"knowsAbout":["Product design","User experience design","Fintech","Payments","Enterprise systems","AI-driven design"]}
+{"@context":"https://schema.org","@type":"Person","name":"Vivien Chin","givenName":"Vivien","familyName":"Chin","jobTitle":"Senior Product Designer","worksFor":{"@type":"Organization","name":"J.P. Morgan"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"url":"https://aibotvivi.github.io/portfolio/","image":"https://aibotvivi.github.io/portfolio/assets/img/about-portrait.jpg","sameAs":["https://www.linkedin.com/in/chincc"],"knowsAbout":["Product design","User experience design","Fintech","Payments","Enterprise systems","AI-driven design"]}
 </script>
 <!-- Google tag (gtag.js), kept in Google's own wording so their installation
      check can find it: that check reads the HTML as served and does not run the
@@ -129,9 +129,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --veil:        rgba(245,243,237,.66);
   --logo-invert: 0;
 
-  /* Accents. Contrast is load-bearing here: 10px chrome labels must clear 4.5:1
-     against their own bar, which is why coral and yellow take ink text and only
-     blue and teal take white. --on-* encode that; do not swap them. */
+  /* Accents. Contrast is load-bearing here: chrome labels (11px and up) must
+     clear 4.5:1 against their own bar, which is why coral and yellow take ink
+     text and only blue and teal take white. --on-* encode that; do not swap them. */
   --coral:  #ff5d3b;  --on-coral:  #1F1F1F;
   --teal:   #146b58;  --on-teal:   #FFFFFF;
   /* Rhythm Deck's own accent, and Minesweeper's eight numerals. The numerals
@@ -259,7 +259,7 @@ img { max-width: 100%; display: block; }
 .mb-drop button:focus-visible, .mb-drop a:focus-visible { background: var(--ink); color: var(--page); outline: none; }
 .mb-drop [aria-disabled="true"] { color: var(--hairline); cursor: default; }
 .mb-drop [aria-disabled="true"]:hover { background: none; color: var(--hairline); }
-.mb-hint { margin-left: auto; color: var(--body); font-size: 10px; }
+.mb-hint { margin-left: auto; color: var(--body); font-size: 11px; }
 .mb-drop button:hover .mb-hint, .mb-drop a:hover .mb-hint,
 .mb-drop button:focus-visible .mb-hint { color: var(--page); }
 /* The tick keeps its column whether or not it is showing, so the label does
@@ -512,13 +512,13 @@ img { max-width: 100%; display: block; }
    stay short enough to clear the bottom of a laptop screen — the desk does
    not scroll, so an icon below the fold is an icon nobody can reach. */
 .icon-col-label {
-  margin: 0 0 -2px; font-family: var(--font-chrome); font-size: 9px;
+  margin: 0 0 -2px; font-family: var(--font-chrome); font-size: 11px;
   letter-spacing: .12em; text-transform: uppercase; color: #fff; text-align: center;
 }
 .icon {
   width: 88px; padding: 4px; border: 0; background: none; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .04em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .04em;
   color: #fff; text-align: center; line-height: 1.35;
 }
 /* Program icons, not glyphs: each one illustrates its own window, drawn flat
@@ -568,18 +568,27 @@ img { max-width: 100%; display: block; }
   cursor: grab; user-select: none; touch-action: none;
 }
 .win-bar:active { cursor: grabbing; }
+/* The square stays 13px, the way a classic close box looks. The button itself
+   is 24px so a click or a tap lands, including with a mouse that is not
+   perfectly on the ink. */
 .win-close {
-  flex: 0 0 auto; width: 13px; height: 13px; padding: 0; cursor: pointer;
+  position: relative; flex: 0 0 auto; width: 24px; height: 24px; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+}
+.win-close::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px;
+  transform: translate(-50%, -50%); pointer-events: none;
   border: 1.5px solid var(--ink); background: var(--page);
 }
-.win-close:hover { background: var(--ink); }
+.win-close:hover::before, .win-close:focus-visible::before { background: var(--ink); }
+.win-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .win-title {
   margin: 0 auto; padding: 1px 9px; background: var(--page);
-  font-family: var(--font-chrome); font-size: 11px; font-weight: 700;
+  font-family: var(--font-chrome); font-size: 12px; font-weight: 700;
   letter-spacing: .06em; color: var(--ink); white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
-.win-bar .spacer { flex: 0 0 13px; }
+.win-bar .spacer { flex: 0 0 24px; }
 
 /* Typed windows swap the striped bar for a solid category colour. */
 .win[data-cat="work"]   .win-bar { background: var(--coral);  }
@@ -590,7 +599,10 @@ img { max-width: 100%; display: block; }
 .win[data-cat="beyond"] .win-title { background: var(--yellow); color: var(--on-yellow); }
 .win[data-cat="gallery"] .win-bar { background: var(--blue); }
 .win[data-cat="gallery"] .win-title { background: var(--blue); color: var(--on-blue); }
-.win[data-cat] .win-close { background: var(--page); }
+.win[data-cat] .win-close { background: transparent; }
+.win[data-cat] .win-close::before { background: var(--page); }
+.win[data-cat] .win-close:hover::before,
+.win[data-cat] .win-close:focus-visible::before { background: var(--ink); }
 
 .win-body {
   flex: 1 1 auto; overflow: auto; overscroll-behavior: contain;
@@ -713,7 +725,7 @@ img { max-width: 100%; display: block; }
 
 .eyebrow {
   margin: 0 0 6px; font-family: var(--font-chrome);
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--body);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--body);
 }
 .win-body h1 {
   margin: 0 0 12px; font-family: var(--font-display); font-weight: 300;
@@ -739,13 +751,13 @@ img { max-width: 100%; display: block; }
 /* Must not repaint buttons: this selector outranks .btn-primary, so without the
    :not() an <a class="btn btn-primary"> renders ink text on an ink fill and reads
    as a blank black slab until hover. */
-.win-body a:not(.btn):not(.row) { color: var(--ink); text-underline-offset: 3px; }
-.win-body a:not(.btn):not(.row):hover { color: var(--body); }
+.win-body a:not(.btn):not(.row):not(.enlarge) { color: var(--ink); text-underline-offset: 3px; }
+.win-body a:not(.btn):not(.row):not(.enlarge):hover { color: var(--body); }
 
 .status-pill {
   display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px;
   padding: 4px 10px; border: 1px solid var(--hairline); background: var(--surface);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .08em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--body);
 }
 .status-pill .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
@@ -756,7 +768,7 @@ img { max-width: 100%; display: block; }
 
 .trained { margin-top: 1.1rem; }
 .trained .label {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .12em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .12em;
   text-transform: uppercase; color: var(--body);
 }
 .trained-list {
@@ -824,7 +836,7 @@ img { max-width: 100%; display: block; }
   display: grid; grid-template-columns: 12px 68px minmax(0,1fr) 96px 104px; gap: 12px;
   align-items: center; padding: 5px 8px; background: var(--surface-2);
   border-bottom: 1px solid var(--ink);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--body);
 }
 .row {
@@ -851,14 +863,14 @@ img { max-width: 100%; display: block; }
 .row-name { font-weight: 700; color: var(--ink); font-size: .9rem; }
 .row-name small { display: block; font-weight: 400; font-size: .78rem; color: var(--body); }
 .row-kind, .row-where {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em;
   text-transform: uppercase; color: var(--body);
 }
 .rows-note {
   margin: .9rem 0 0; font-size: .78rem; color: var(--body);
 }
 .rows-group {
-  margin: 1.4rem 0 .4rem; font-family: var(--font-chrome); font-size: 10px;
+  margin: 1.4rem 0 .4rem; font-family: var(--font-chrome); font-size: 11px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--body);
 }
 
@@ -872,7 +884,7 @@ img { max-width: 100%; display: block; }
   background: var(--surface-2); border: 1px solid var(--hairline);
 }
 .doc-meta dt {
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--body); margin-bottom: 2px;
 }
 .doc-meta dd { margin: 0; font-size: .85rem; color: var(--ink); }
@@ -891,6 +903,32 @@ img { max-width: 100%; display: block; }
 .doc-hero { width: 100%; border: 1px solid var(--ink); margin-bottom: 1.2rem; background: var(--surface-2); }
 .doc-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1.2rem 0; }
 .doc-gallery img { width: 100%; border: 1px solid var(--ink); }
+/* Case-study figures open larger. The link is the hit target; the label is
+   for the accessible name and stays off screen. */
+.enlarge { display: block; position: relative; cursor: zoom-in; color: inherit; text-decoration: none; }
+.enlarge:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.enlarge-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.cs-summary { margin: .2rem 0 1.3rem; }
+.cs-summary .cs-lead { margin: 0 0 .85rem; color: var(--ink); }
+.cs-summary .doc-meta { margin: 0; }
+.cs-next { margin-top: 1.8rem; }
+.lightbox {
+  width: min(1100px, calc(100vw - 28px)); max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 2px solid var(--ink);
+  background: var(--page); color: var(--ink); box-shadow: 5px 5px 0 var(--shadow);
+}
+.lightbox::backdrop { background: rgba(31, 31, 31, .72); }
+.lightbox .win-bar { cursor: default; }
+.lightbox-fig { margin: 0; padding: 12px 14px 16px; overflow: auto; max-height: calc(100dvh - 70px); }
+.lightbox-fig img {
+  display: block; width: auto; max-width: 100%; height: auto;
+  max-height: calc(100dvh - 140px); margin: 0 auto; object-fit: contain;
+  border: 1px solid var(--ink); background: var(--surface-2);
+}
+.lightbox-fig figcaption { margin: .65rem 0 0; font-size: .85rem; color: var(--body); }
 .doc-quote {
   margin: 1.2rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--coral);
   font-family: var(--font-display); font-style: italic; font-weight: 300;
@@ -907,7 +945,7 @@ img { max-width: 100%; display: block; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
   padding: 7px 13px; border: 2px solid var(--ink); background: var(--page);
-  font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--ink); text-decoration: none;
   box-shadow: 3px 3px 0 var(--shadow);
 }
@@ -973,7 +1011,13 @@ img { max-width: 100%; display: block; }
 .b-body { padding: 12px 14px 15px; }
 .b-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 5px; }
 .beyond .b-num { font-family: var(--font-chrome); font-size: 11px; color: var(--body); }
-.beyond .b-meta { margin: 0; font-family: var(--font-chrome); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--body); }
+.beyond .b-meta { margin: 0; font-family: var(--font-chrome); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--body); }
+/* These are h3s so the outline does not jump from the section h2 to an h4.
+   They keep the card-title look the h4 rule used to give them. */
+.beyond h3 {
+  margin: 0 0 3px; font-size: .95rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; padding: 0; border: 0; color: var(--ink);
+}
 .b-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: .5rem 0 0; padding: 0; }
 /* No `.b-tags li` rule on purpose: it would be specificity 0-1-1 and quietly
    outrank .b-tag (0-1-0) on every `<li class="b-tag">`. A bare <li> needs no
@@ -1354,15 +1398,15 @@ img { max-width: 100%; display: block; }
     width: auto !important;
   }
   .win[data-modal] .win-bar { position: sticky; top: 0; z-index: 2; }
-  /* The close box stays 13px to look right, but a thumb needs 44px. */
+  /* The drawn box is 13px inside a 24px button. The extra inset is for a thumb. */
   .win[data-modal] .win-close { position: relative; }
-  .win[data-modal] .win-close::after { content: ""; position: absolute; inset: -16px; }
+  .win[data-modal] .win-close::after { content: ""; position: absolute; inset: -12px; }
 
   .mobile-back {
     display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px;
     min-height: 44px; border: 0; border-bottom: 2px solid var(--ink);
     background: var(--surface-2); cursor: pointer;
-    font-family: var(--font-chrome); font-size: 10px; letter-spacing: .1em;
+    font-family: var(--font-chrome); font-size: 11px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--ink);
   }
 
@@ -1727,7 +1771,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </span>
   </div>
 
-  <div class="desk-inner">
+  <main class="desk-inner">
 
     <!-- ============ Vivien Chin (hero) ============ -->
     <section class="win" hidden data-win="hero" data-x="34" data-y="20" style="width:470px" role="group" aria-label="About me">
@@ -1739,10 +1783,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="win-body">
         <p class="status-pill"><span class="dot" aria-hidden="true"></span> Based in London, United Kingdom</p>
         <h1>Hello, I'm Vivien, a Senior Product Designer in London.</h1>
-        <p class="hero-sub">I design <span class="em">trust and safety in payments</span> at JP Morgan &amp; Chase — and I <span class="em">build what I design</span>. This desktop is hand-written, and so is everything behind The Lab.</p>
+        <p class="hero-sub">I design <span class="em">trust and safety in payments</span> at J.P. Morgan — and I <span class="em">build what I design</span>. This desktop is hand-written, and so is everything behind The Lab.</p>
 
         <div class="doc-links">
           <button type="button" class="btn btn-primary" data-open="work">Open Client Work</button>
+          <button type="button" class="btn" data-open="contact">Get in touch</button>
           <a class="btn" href="https://www.linkedin.com/in/chincc" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
 
@@ -1750,7 +1795,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figure class="portrait"><img src="assets/img/about-portrait.jpg" alt="Portrait of Vivien Chin, smiling in a gallery beneath an ornate painted and gilded vaulted ceiling"></figure>
           <div>
             <div class="hero-meta">
-              <p>Senior Product Designer, JP Morgan &amp; Chase &mdash; Fraud, Trust and Safety</p>
+              <p>Senior Product Designer, J.P. Morgan &mdash; Fraud, Trust and Safety</p>
               <p><strong>Previously</strong> product and customer experience design across retail, telecoms and fintech. Before design, five years in digital advertising in London and Hong Kong.</p>
             </div>
             <div class="trained">
@@ -1768,7 +1813,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <p class="eyebrow" style="margin-top:1.3rem">Worked with</p>
         <ul class="logo-strip">
-          <li><img src="assets/img/client-jpmorgan.png" alt="JP Morgan &amp; Chase"></li>
+          <li><img src="assets/img/client-jpmorgan.png" alt="J.P. Morgan"></li>
           <li><img src="assets/img/client-qvc.png" alt="QVC"></li>
           <li><img src="assets/img/client-bt.png" alt="BT"></li>
           <li><img src="assets/img/client-upgradepack.webp" alt="Upgrade Pack"></li>
@@ -1845,7 +1890,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/project-incar.png" alt=""></span>
             <span class="row-name">Mobile &amp; In-Car Payments <small>Design system on Google Automotive OS, shown at CES 2024 and 2025</small></span>
             <span class="row-kind">Case study</span>
-            <span class="row-where">JP Morgan &amp; Chase</span>
+            <span class="row-where">J.P. Morgan</span>
           </button></li>
           <li><button type="button" class="row" data-cat="work" data-open="cs-livestreaming">
             <span class="row-dot" aria-hidden="true"></span>
@@ -1859,14 +1904,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="row-thumb"><img loading="lazy" decoding="async" style="--zoom:1.75;--pos:18% 14%" src="assets/img/project-onboarding.png" alt=""></span>
             <span class="row-name">Merchant Onboarding <small>KYB onboarding rebuilt to cut time to activate and raise capacity</small></span>
             <span class="row-kind">Case study</span>
-            <span class="row-where">JP Morgan &amp; Chase</span>
+            <span class="row-where">J.P. Morgan</span>
           </button></li>
           <li><button type="button" class="row" data-cat="work" data-open="cs-apex">
             <span class="row-dot" aria-hidden="true"></span>
             <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/project-apex.png" alt=""></span>
             <span class="row-name">APEX AI Assistant <small>48-hour hackathon concept — 6th of 32 teams</small></span>
             <span class="row-kind">Hackathon</span>
-            <span class="row-where">JP Morgan &amp; Chase</span>
+            <span class="row-where">J.P. Morgan</span>
           </button></li>
         </ul>
       </div>
@@ -1887,14 +1932,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul class="rows">
             <li><button type="button" class="row" data-cat="lab" data-open="lab-dailynews">
               <span class="row-dot" aria-hidden="true"></span>
-              <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/cs/lab-dailynews-front.jpg" alt=""></span>
+              <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/cs/lab-dailynews-front.jpg" alt="Newspaper-style front page of the Daily News Dashboard"></span>
               <span class="row-name">Daily News Dashboard <small>A morning paper that writes itself at 08:00 — bilingual, and rebuilt from data rather than re-improvised each day</small></span>
               <span class="row-kind">Project</span>
               <span class="row-where">Local</span>
             </button></li>
             <li><button type="button" class="row" data-cat="lab" data-open="lab-wavesbychin">
               <span class="row-dot" aria-hidden="true"></span>
-              <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/cs/lab-wavesbychin-offerings.jpg" alt=""></span>
+              <span class="row-thumb"><img loading="lazy" decoding="async" src="assets/img/cs/lab-wavesbychin-offerings.jpg" alt="What I offer page, with singing bowls laid out on a rug"></span>
               <span class="row-name">Wavesbychin <small>A sound healing practice with a site of its own &mdash; hand-written, no build step, live on GitHub Pages</small></span>
               <span class="row-kind">Project</span>
               <span class="row-where">GitHub Pages</span>
@@ -1920,7 +1965,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              visible. Remove `hidden` here and on the rows to bring both back. -->
         <div class="lock" data-lock data-locked hidden>
           <div class="lock-content" data-lock-content inert>
-          <p class="lede">Eleven of them. Five carry the story; the rest keep their write-ups behind a line.</p>
+          <p class="lede">More of them. Some carry the story; the others keep their write-ups behind a line.</p>
 
           <div class="rows-head" aria-hidden="true"><span></span><span></span><span>Name</span><span>Kind</span><span>Where</span></div>
           <ul class="rows">
@@ -1995,7 +2040,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <form class="lock-gate" data-lock-gate>
             <p class="lock-title">The Lab is locked</p>
-            <p class="lock-note">Eleven side projects live behind this. Ask Vivien for the word.</p>
+            <p class="lock-note">More side projects live behind this. Ask Vivien for the word.</p>
             <span class="lock-row">
               <input type="password" data-lock-input aria-label="Password" autocomplete="off" spellcheck="false">
               <button type="submit" class="btn btn-primary">UNLOCK</button>
@@ -2025,7 +2070,7 @@ SENIOR PRODUCT DESIGNER, LONDON
 ===============================
 
 I design trust and safety in payments
-at JP Morgan &amp; Chase, and I build what
+at J.P. Morgan, and I build what
 I design. This desk is hand-written;
 so is everything behind The Lab.
 
@@ -2036,7 +2081,7 @@ WHERE THINGS ARE
   Read the retrospectives first.
 
   <button type="button" class="readme-link" data-open="lab">The Lab</button>
-  Eleven things I design and build myself.
+  Side projects I design and build myself.
 
   <button type="button" class="readme-link" data-open="resume">Résumé</button>
   The PDF is inside, or <a class="readme-link" href="assets/vivien-chin-resume.pdf" download="Vivien-Chin-Resume.pdf">download it</a>.
@@ -2075,7 +2120,7 @@ advertising in London and Hong Kong.
             <figure class="b-shot"><img style="--pos:50% 50%" src="assets/img/photography/04-japan-3.jpg" alt="Grassy hillside path leading to a red torii gate by the sea" loading="lazy" decoding="async"></figure>
             <div class="b-body">
               <p class="b-head"><span class="b-num" aria-hidden="true">01</span><span class="b-meta">Four continents</span></p>
-              <h4>Travel</h4>
+              <h3>Travel</h3>
               <p>Thirty-seven places so far, pinned on a map of the whole world.</p>
               <div class="b-action"><button type="button" class="btn btn-primary" data-open="atlas">Open the map →</button></div>
             </div>
@@ -2084,7 +2129,7 @@ advertising in London and Hong Kong.
             <figure class="b-shot"><img style="--pos:50% 52%" src="assets/img/about-photography.jpg" alt="The London Eye lit blue beside the Houses of Parliament and Big Ben across the Thames at dusk" loading="lazy"></figure>
             <div class="b-body">
               <p class="b-head"><span class="b-num" aria-hidden="true">02</span><span class="b-meta">Ongoing</span></p>
-              <h4>Photography</h4>
+              <h3>Photography</h3>
               <p>Nature, architecture, dramatic skies.</p>
               <div class="b-action"><button type="button" class="btn btn-primary" data-open="gallery">Gallery →</button></div>
             </div>
@@ -2093,7 +2138,7 @@ advertising in London and Hong Kong.
             <figure class="b-shot"><img style="--pos:50% 32%" src="assets/img/about-soundhealing.jpg" alt="Vivien playing Himalayan singing bowls at a sound healing session" loading="lazy"></figure>
             <div class="b-body">
               <p class="b-head"><span class="b-num" aria-hidden="true">03</span><span class="b-meta">Nepal → London</span></p>
-              <h4>Sound healing</h4>
+              <h3>Sound healing</h3>
               <p>Trained in Nepal in late 2024; hosts events in London.</p>
               <ul class="b-tags"><li class="b-tag">Himalayan bowls</li><li class="b-tag">Live events</li></ul>
               <div class="b-action"><button type="button" class="btn btn-primary" data-open="sound">Listen &rarr;</button></div>
@@ -2103,7 +2148,7 @@ advertising in London and Hong Kong.
             <figure class="b-shot"><img style="--pos:50% 42%" src="assets/img/about-aerial.jpg" alt="Vivien hanging from an aerial hoop with her knees tucked up, in a studio lit pink" loading="lazy"></figure>
             <div class="b-body">
               <p class="b-head"><span class="b-num" aria-hidden="true">04</span><span class="b-meta">Since 2024</span></p>
-              <h4>Aerial arts</h4>
+              <h3>Aerial arts</h3>
               <p>Hoops, silks and trapeze since summer 2024.</p>
               <ul class="b-tags"><li class="b-tag">Hoop</li><li class="b-tag">Silks</li><li class="b-tag">Trapeze</li></ul>
             </div>
@@ -2112,7 +2157,7 @@ advertising in London and Hong Kong.
             <figure class="b-shot"><img style="--pos:50% 0%" src="assets/img/about-buddhist.png" alt="Instagram insights for @buddhist.connected.hk showing post reach and engagement" loading="lazy"></figure>
             <div class="b-body">
               <p class="b-head"><span class="b-num" aria-hidden="true">05</span><span class="b-meta">Since Mar 2024</span></p>
-              <h4>Volunteer design</h4>
+              <h3>Volunteer design</h3>
               <p>Design guidelines for @buddhist.connected.hk, ongoing since March 2024.</p>
               <ul class="b-tags"><li class="b-tag">Guidelines</li><li class="b-tag">Instagram</li></ul>
             </div>
@@ -2291,11 +2336,11 @@ advertising in London and Hong Kong.
       <div class="win-body">
     <p class="eyebrow">About</p>
     <h2>One file, no build step.</h2>
-    <p>This desk is a single HTML document: hand-written CSS, vanilla JavaScript, no framework, no bundler, no npm dependency, nothing loaded from a CDN. Every icon is an SVG drawn by hand in a 32&times;32 grid, and every game in here was written from scratch against the same window system as the case studies, so opening, dragging, closing and the phone layout come for free.</p>
+    <p>This desk is a single HTML document: hand-written CSS, vanilla JavaScript, no framework, no bundler, no npm dependency. Fonts, images and icons are self-hosted. Analytics is the exception — the page loads Google Tag Manager and Google Analytics so visits can be counted. Every icon is an SVG drawn by hand in a 32&times;32 grid, and every game in here was written from scratch against the same window system as the case studies, so opening, dragging, closing and the phone layout come for free.</p>
     <dl class="doc-meta">
       <div><dt>Source</dt><dd>index.html, ~8,500 lines</dd></div>
       <div><dt>Windows</dt><dd>30, most with a page of their own</dd></div>
-      <div><dt>Dependencies</dt><dd>None</dd></div>
+      <div><dt>Dependencies</dt><dd>Analytics only — Google Tag Manager and Google Analytics</dd></div>
       <div><dt>Fonts &amp; images</dt><dd>Self-hosted</dd></div>
     </dl>
     <p>The windows are the pages: <code>#work/apex-ai</code> is served at <code>/work/apex-ai/</code> with its own title and preview card, generated from this file so the two cannot drift apart. The few windows that are running programs rather than documents &mdash; this Trash, Paint, the games &mdash; keep an address but send you back to the desk, since they only work where they run. The singing bowls are synthesised in the browser rather than streamed &mdash; there is no audio file anywhere in this site.</p>
@@ -2744,7 +2789,6 @@ advertising in London and Hong Kong.
           <li><a href="mailto:vivienchinux@gmail.com"><span><span class="label">Email</span><span class="value">vivienchinux@gmail.com</span></span><span aria-hidden="true">→</span></a></li>
           <li><a href="https://www.linkedin.com/in/chincc" target="_blank" rel="noopener noreferrer"><span><span class="label">LinkedIn</span><span class="value">in/chincc</span></span><span aria-hidden="true">↗</span></a></li>
           <li><button type="button" data-open="resume"><span><span class="label">Résumé</span><span class="value">View CV</span></span><span aria-hidden="true">→</span></button></li>
-          <li><a href="photography.html"><span><span class="label">Photography</span><span class="value">Full gallery page</span></span><span aria-hidden="true">→</span></a></li>
         </ul>
 
         <p class="rows-note">Email is the surest way to reach me.</p>
@@ -2787,10 +2831,10 @@ advertising in London and Hong Kong.
         <div class="doc-links"><a class="btn btn-primary" href="assets/vivien-chin-resume.pdf" download="Vivien-Chin-Resume.pdf">Download PDF ↓</a></div>
 
         <h3>Summary</h3>
-        <p>I design trust and safety in payments at JP Morgan &amp; Chase, and I build what I design. My work spans fintech, enterprise and AI &mdash; and, before design, five years in digital advertising, which is where the client-facing half of the job was learned. Accessibility and inclusive design are the parts I will argue about.</p>
+        <p>I design trust and safety in payments at J.P. Morgan, and I build what I design. My work spans fintech, enterprise and AI &mdash; and, before design, five years in digital advertising, which is where the client-facing half of the job was learned. Accessibility and inclusive design are the parts I will argue about.</p>
 
         <h3>Experience</h3>
-        <p class="doc-sub">JP Morgan &amp; Chase — Payments</p>
+        <p class="doc-sub">J.P. Morgan — Payments</p>
         <p class="muted">London, UK · August 2022 – Present</p>
         <ul class="doc-list">
           <li>Manages initiatives across the payments portfolio, including KYB onboarding, Ring Project, SEPA checkout, SmartPay and Pay by Bank enhancements</li>
@@ -2871,12 +2915,21 @@ advertising in London and Hong Kong.
       </div>
       <button type="button" class="mobile-back" data-back>&larr; Desktop</button>
       <div class="win-body">
-    <p class="eyebrow">JP Morgan &amp; Chase UK</p>
+    <p class="eyebrow">J.P. Morgan UK</p>
     <h2>In-Car Payments</h2>
     <p class="doc-client">(Mobility Payments Solutions)</p>
 
+    <aside class="cs-summary">
+      <p class="cs-lead">A white-label wallet on Google Automotive OS, so payments can be made from the car's own screen. Six scenarios, shown at CES in 2024 and 2025.</p>
+      <dl class="doc-meta">
+        <div><dt>Problem</dt><dd>A white-label wallet for seamless, secure in-car payments — device binding, the wallet itself, features on demand, food, EV charging and parking — realistic enough that an OEM partner can sit in front of it. The Automotive OS design system, and limited front-end help, set most of what a screen can be.</dd></div>
+        <div><dt>Role</dt><dd>Senior Product Designer, Mobility Payments Solution, 2022–2025. Workshops, user research, and a design system built on Google Automotive OS components, with product, engineering, legal and QA.</dd></div>
+        <div><dt>Outcomes</dt><dd>Six payment scenarios, designed white-label and shown at CES in 2024 and again in 2025. The work secured the technical partnerships the programme was set up to win in 2023, and became the artefact the pitch for a first pilot client was built on.</dd></div>
+      </dl>
+    </aside>
+
     <dl class="doc-meta">
-      <div><dt>Project duration</dt><dd>2022 Q3 – present</dd></div>
+      <div><dt>Project duration</dt><dd>2022 Q3 – 2025</dd></div>
       <div><dt>Team</dt><dd>Myself, Product Lead, Product Manager, Full stack devs, Legal, QA</dd></div>
     </dl>
 
@@ -2945,10 +2998,7 @@ advertising in London and Hong Kong.
 
     <p class="doc-sub">Workshop preparation</p>
     <ul class="doc-list">
-      <li>Agenda finalised with timings</li>
-      <li>Dummy run of prototype &amp; workshop</li>
       <li>Design updates as required for prototype</li>
-      <li>Set up FigJam for the workshop with timings and agenda</li>
     </ul>
 
     <p class="doc-sub">Ideas</p>
@@ -2975,6 +3025,7 @@ advertising in London and Hong Kong.
       <figcaption>Example of Sara's daily journey.</figcaption>
     </figure>
 
+    <!-- TODO(Vivien): the persona above is Emily Chen (daily commuter, Ford Explorer) and this workshop scenario is Sara. Say whether they are the same person, and which name to keep. The workshop image is captioned as Sara's journey, so the names were left as written. -->
     <p class="doc-sub">Example: Scenario 2 — Sara, commuting to work</p>
     <ul class="doc-list">
       <li>Sara commutes for 1–2 hours per day and parks her car in the same car park every day.</li>
@@ -2999,7 +3050,7 @@ advertising in London and Hong Kong.
       <div class="stat"><p class="stat-num">1</p><p class="stat-label">white-label spec, every OEM</p></div>
     </div>
 
-    <!-- REVIEW (Vivien): everything above is counted from this page — no figure
+    <!-- TODO(Vivien): everything above is counted from this page — no figure
          invented. If the programme has a signed pilot, a partner count or any
          published CES number you are allowed to quote, that belongs here. -->
 
@@ -3010,6 +3061,11 @@ advertising in London and Hong Kong.
     <p>Six use cases, one demo. We ranked them by journey length and frequency rather than by how interesting they were to design: a local errand, a daily commute and a road trip carry different payment moments, and the short, frequent ones earn their screen space. Parking and EV charging survived that cut; the more novel ideas did not.</p>
     <p class="doc-sub">🚦 Who it is really for</p>
     <p>The user in the car is a driver, but the buyer is an OEM brand partner who will own the whole customer journey. Designing white-label was the decision that let one spec serve both — every brand can put its own skin on it without the payment logic changing underneath.</p>
+
+    <div class="doc-links cs-next">
+      <button type="button" class="btn btn-primary" data-open="cs-livestreaming">Next case study</button>
+      <button type="button" class="btn" data-open="contact">Get in touch</button>
+    </div>
       </div>
     </section>
 
@@ -3025,6 +3081,15 @@ advertising in London and Hong Kong.
     <p class="eyebrow">QVC Group</p>
     <h2>Livestreaming via Qurio App</h2>
     <p class="doc-client">(Presenter, Viewer and Moderator Flow)</p>
+
+    <aside class="cs-summary">
+      <p class="cs-lead">Live shopping on QVC's Qurio app — presenter, viewer and moderator — designed for smaller phones and an audience mostly aged 40 to 60.</p>
+      <dl class="doc-meta">
+        <div><dt>Problem</dt><dd>Qurio needed a livestream so creators could review products, talk to viewers and answer questions, and send people back to the main site. Most of the audience is 40–60 and on smaller phones, so type, buttons and what sits on screen had to be cut back to what they could actually use.</dd></div>
+        <div><dt>Role</dt><dd>UX/UI Designer and Researcher, in a team of five with a UX lead, a product manager and two senior developers, across two months and eight sprints.</dd></div>
+        <div><dt>Outcomes</dt><dd>The first livestream drew 32% of the user base. 13% of viewers submitted questions, 74% used the hearts, and 85% of the badges were understood.</dd></div>
+      </dl>
+    </aside>
 
     <dl class="doc-meta">
       <div><dt>Project duration</dt><dd>2 Months (8 Sprints)</dd></div>
@@ -3073,7 +3138,7 @@ advertising in London and Hong Kong.
     <p class="doc-sub">Received positive / neutral comments on QVC presenters / guest involvement</p>
     <p>Tested with 5 potential viewers. Mainly tested on:</p>
     <ul class="doc-list">
-      <li>Could viewers understand the different types of badges, such as 'Ad', 'Live now', 'Qurio', 'live event recording', 'live now' and 'blue tick'?</li>
+      <li>Could viewers understand the different types of badges, such as 'Ad', 'Live now', 'Qurio', 'live event recording' and 'blue tick'?</li>
       <li>Could users understand if the cards are interactive? How useful are the 'reminder bells' 🔔 to them?</li>
       <li>What are viewers' interactions when they see the 'live now' banner, and what will their next steps be?</li>
     </ul>
@@ -3108,6 +3173,11 @@ advertising in London and Hong Kong.
     <p>While organising features by priority, I was concerned that the livestream interface might not support all desired functionality and could limit future scalability. To address this, I worked closely with the PM to explore potential capacity for future features and ensured the design remained flexible and adaptable for future iterations.</p>
     <p class="doc-sub">🚦 Alignment</p>
     <p>With many stakeholders involved and substantial technical debt, I approached the project systematically—breaking down the logic step by step, validating feasibility with developers, and keeping all teams aligned through thorough documentation and clear communication.</p>
+
+    <div class="doc-links cs-next">
+      <button type="button" class="btn btn-primary" data-open="cs-onboarding">Next case study</button>
+      <button type="button" class="btn" data-open="contact">Get in touch</button>
+    </div>
       </div>
     </section>
 
@@ -3120,9 +3190,18 @@ advertising in London and Hong Kong.
       </div>
       <button type="button" class="mobile-back" data-back>&larr; Desktop</button>
       <div class="win-body">
-    <p class="eyebrow">JP Morgan &amp; Chase UK</p>
+    <p class="eyebrow">J.P. Morgan UK</p>
     <h2>Merchant Onboarding</h2>
     <p class="doc-sub">Activating payments and enabling payouts across web and mobile</p>
+
+    <aside class="cs-summary">
+      <p class="cs-lead">Merchants already mid-application were invited to the next programme with a Sign Up link. The invitation now sends Sign In, and later invites stay in the session they already have open.</p>
+      <dl class="doc-meta">
+        <div><dt>Problem</dt><dd>Merchants face inefficiencies and delays during onboarding to multiple programmes because invitations arrive as Sign Up links instead of Sign In links, and later invites do not continue an onboarding already in progress.</dd></div>
+        <div><dt>Role</dt><dd>Senior Product Designer at J.P. Morgan, on KYB onboarding (Know Your Business), one of the payments initiatives in the portfolio.</dd></div>
+        <div><dt>Outcomes</dt><dd>The invitation detects an existing account and sends a Sign In link rather than a Sign Up one. Later invitations open in the session the merchant already has, and the redundant account-creation steps come out of the journey.</dd></div>
+      </dl>
+    </aside>
 
     <dl class="doc-meta">
       <div><dt>Project duration</dt><dd>2025 Q3</dd></div>
@@ -3130,6 +3209,7 @@ advertising in London and Hong Kong.
     </dl>
 
     <h3>Background</h3>
+    <!-- TODO(Vivien): spell out MPS on first use. The résumé titles a role "Mobility Payments Solution" for in-car payments (2022–2025), but it does not say that is what MPS means in this merchant write-up, so the acronym is left as written. -->
     <p class="doc-sub">MPS allows merchants to edit multiple applications at the same time under the same email address</p>
     <p>This feature is an add-on for merchants to work on a few applications at the same time.</p>
 
@@ -3144,11 +3224,11 @@ advertising in London and Hong Kong.
     </figure>
 
     <h3>Problem statements</h3>
-    <p>Merchants face inefficiencies and delays during onboarding to multiple programs due to receiving Sign Up links instead of Sign In links and the lack of automatic Sign In flow for ongoing processes.</p>
+    <p>Merchants face inefficiencies and delays during onboarding to multiple programmes due to receiving Sign Up links instead of Sign In links and the lack of automatic Sign In flow for ongoing processes.</p>
 
     <p class="doc-sub">Problem 1</p>
     <ul class="doc-list">
-      <li><strong>Identification of the problem</strong> — Merchants receive Sign Up links instead of Sign In links when invited to additional programs, leading to inefficiencies.</li>
+      <li><strong>Identification of the problem</strong> — Merchants receive Sign Up links instead of Sign In links when invited to additional programmes, leading to inefficiencies.</li>
       <li><strong>Impact</strong> — Redundant steps and wasted time.</li>
     </ul>
 
@@ -3160,8 +3240,8 @@ advertising in London and Hong Kong.
 
     <h3>User requirements</h3>
     <ul class="doc-list">
-      <li>As a user of a merchant that has already started onboarding to one program I want to receive an invite for onboarding to another program with Sign In link instead of Sign Up, so that I can save some time while starting the new onboarding</li>
-      <li>As a user of a merchant who has received multiple invites to onboard to different programs while one of those onboardings has been started I want the rest of the invites to start Sign In flow for me, so that I can make the onboardings to other programs using the old invites</li>
+      <li>As a user of a merchant that has already started onboarding to one programme I want to receive an invite for onboarding to another programme with Sign In link instead of Sign Up, so that I can save some time while starting the new onboarding</li>
+      <li>As a user of a merchant who has received multiple invites to onboard to different programmes while one of those onboardings has been started I want the rest of the invites to start Sign In flow for me, so that I can make the onboardings to other programmes using the old invites</li>
     </ul>
 
     <h3>User flow</h3>
@@ -3170,12 +3250,11 @@ advertising in London and Hong Kong.
       <img loading="lazy" decoding="async" src="assets/img/cs/onboarding-userflow.png" alt="Repeated onboarding user stories and the high level flow from invite through sign in, TOTP and marketplace selection">
     </figure>
 
-    <!-- REVIEW (Vivien): drafted from the material above — no figures invented.
-         Replace with what actually shipped and any measured effect. -->
+    <!-- TODO(Vivien): the outcome below is the behaviour described on this page — no figures invented. Replace with what actually shipped and any measured effect you can publish. -->
     <h3>Outcome</h3>
     <p>The flow detects an existing account at the invitation stage and sends a Sign In link rather than a Sign Up one, and routes every later invitation into the session the merchant already has open. The redundant account-creation steps that had been holding up onboarding to additional programmes come out of the journey entirely.</p>
 
-    <!-- REVIEW (Vivien): this is the one case study with no number on it. If you
+    <!-- TODO(Vivien): this is the one case study with no number on it. If you
          can publish anything — applications per merchant, time to activate
          before and after, drop-off at the invite step — it goes here. Do not
          estimate one. -->
@@ -3187,6 +3266,11 @@ advertising in London and Hong Kong.
     <p>Onboarding is usually designed for a merchant who has never been here before. This one is for a merchant who is already mid-application on another programme — the same person, a different state. Most of the work was deciding what the product should remember about them, and what it has to ask again for legal reasons even when it already knows the answer.</p>
     <p class="doc-sub">🚦 Working inside KYB</p>
     <p>Nothing in a Know Your Business flow can be removed just because it is slow. Every step I took out had to be one that legal and QA agreed was redundant rather than merely inconvenient, which is why the change lands on routing and session handling and not on the checks themselves.</p>
+
+    <div class="doc-links cs-next">
+      <button type="button" class="btn btn-primary" data-open="cs-apex">Next case study</button>
+      <button type="button" class="btn" data-open="contact">Get in touch</button>
+    </div>
       </div>
     </section>
 
@@ -3199,14 +3283,23 @@ advertising in London and Hong Kong.
       </div>
       <button type="button" class="mobile-back" data-back>&larr; Desktop</button>
       <div class="win-body">
-    <p class="eyebrow">JP Morgan &amp; Chase UK</p>
+    <p class="eyebrow">J.P. Morgan UK</p>
     <h2>APEX AI Assistant</h2>
     <p class="doc-sub">48-hour internal hackathon — 6th of 32 teams</p>
+
+    <aside class="cs-summary">
+      <p class="cs-lead">A 48-hour hackathon concept for an assistant that spots an employee's tech problem and either fixes it or raises the ticket. Placed 6th of 32 teams.</p>
+      <dl class="doc-meta">
+        <div><dt>Problem</dt><dd>Internal tech issues stop people working and drag on. Of 18 colleagues surveyed, 90% had been blocked by one, 67% said an issue can last more than two hours, 34% find them hard or very hard to resolve, and 28% waited longer than two days. The existing chatbot needed an agent and only lived on the website.</dd></div>
+        <div><dt>Role</dt><dd>UX/UI Designer and Researcher, with three other product designers, two service designers, two LLM lead architects and one developer.</dd></div>
+        <div><dt>Outcomes</dt><dd>The concept placed 6th of 32 teams. The survey turned an anecdotal complaint into a case for automating first-line resolution instead of routing every issue to an agent.</dd></div>
+      </dl>
+    </aside>
 
     <dl class="doc-meta">
       <div><dt>Project duration</dt><dd>48 hours</dd></div>
       <div><dt>Year</dt><dd>2024 June</dd></div>
-      <div><dt>Expertise</dt><dd>My Role UX/UI Designer and Researcher</dd></div>
+      <div><dt>Expertise</dt><dd>UX/UI Designer and Researcher</dd></div>
       <div><dt>Team</dt><dd>Myself, 3 other Product Designers, 2 Service Designers, 2 LLM Lead Architects, 1 Developer</dd></div>
     </dl>
 
@@ -3233,7 +3326,7 @@ advertising in London and Hong Kong.
     </div>
     <p>28% of respondents take longer than 2 days and up to a week to solve their issues.</p>
 
-    <h3>Painpoints and drivers</h3>
+    <h3>Pain points and drivers</h3>
     <p>Current tech hub chatbot relies on agent resolution and can only be accessed through the website.</p>
     <figure class="doc-figure">
       <img loading="lazy" decoding="async" src="assets/img/cs/apex-opportunity.png" alt="High time to high effort axis identifying the opportunity for automation and self resolution">
@@ -3251,10 +3344,14 @@ advertising in London and Hong Kong.
       <li><strong>Resolution</strong> — Easy fixes are automated; the assistant suggests fixes to user queries and can raise a ticket for the user, online or offline</li>
     </ul>
 
-    <!-- REVIEW (Vivien): drafted from the material above — no figures invented.
-         Add what happened to the concept after the hackathon if anything did. -->
+    <!-- TODO(Vivien): the outcome below is taken from this page — no figures invented. Add what happened to the concept after the hackathon, if anything did. -->
     <h3>Outcome</h3>
     <p>The concept placed 6th of 32 teams in 48 hours. The survey behind it — 18 colleagues, 90% of whom had lost working time to a tech issue and 28% of whom waited days for a fix — turned an anecdotal complaint into a quantified case for automating first-line resolution instead of routing every issue to an agent.</p>
+
+    <div class="doc-links cs-next">
+      <button type="button" class="btn btn-primary" data-open="cs-incar">Next case study</button>
+      <button type="button" class="btn" data-open="contact">Get in touch</button>
+    </div>
       </div>
     </section>
 
@@ -3421,7 +3518,7 @@ advertising in London and Hong Kong.
 
     <dl class="doc-meta"><div><dt>Stack</dt><dd>Claude Code skill &rarr; data.json &rarr; Python renderer</dd></div><div><dt>Schedule</dt><dd>08:00 daily via launchd</dd></div></dl>
 
-    <img loading="lazy" decoding="async" class="doc-hero" src="assets/img/cs/lab-dailynews-front.jpg" alt="">
+    <img loading="lazy" decoding="async" class="doc-hero" src="assets/img/cs/lab-dailynews-front.jpg" alt="Daily News Dashboard front page: a newspaper layout with United Kingdom, What's on in London, and a continuing column, plus category filters">
 
     <h3>Background</h3>
     <p>A daily paper written for one reader. It weights London first, keeps a Hong Kong section alongside UK and Global, and reads as a broadsheet rather than a feed &mdash; in English or Cantonese, at a tap.</p>
@@ -3464,7 +3561,7 @@ advertising in London and Hong Kong.
 
     <h3>Screens</h3>
     <figure class="doc-figure"><img loading="lazy" decoding="async" src="assets/img/cs/lab-financehub-portfolio.jpg" alt="Portfolio breakdown"><figcaption>Portfolio breakdown</figcaption></figure><figure class="doc-figure"><img loading="lazy" decoding="async" src="assets/img/cs/lab-financehub-spending.jpg" alt="Spending analysis"><figcaption>Spending analysis</figcaption></figure>
-    <div class="doc-links"><span class="local-note" data-local-host="localhost" data-local-port="3000">Runs on my machine — <code>localhost:3000</code> resolves there only.</span><a class="btn" href="https://github.com/aibotvivi/finance-hub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub <span class="repo-note">private</span></a></div>
+    <div class="doc-links"><span class="local-note" data-local-host="localhost" data-local-port="3000">Runs on my machine — <code>localhost:3000</code> resolves there only.</span></div>
       </div>
     </section>
 
@@ -3522,7 +3619,7 @@ advertising in London and Hong Kong.
 
     <h3>Screens</h3>
     <figure class="doc-figure"><img loading="lazy" decoding="async" src="assets/img/cs/lab-projecthub-director.png" alt="Director view"><figcaption>Director view</figcaption></figure>
-    <div class="doc-links"><span class="local-note" data-local-host="localhost" data-local-port="8082">Runs on my machine — <code>localhost:8082</code> resolves there only.</span><a class="btn" href="https://github.com/aibotvivi/project-hub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></div>
+    <div class="doc-links"><span class="local-note" data-local-host="localhost" data-local-port="8082">Runs on my machine — <code>localhost:8082</code> resolves there only.</span></div>
       </div>
     </section>
 
@@ -4124,7 +4221,7 @@ advertising in London and Hong Kong.
       </div>
     </section>
 
-  </div><!-- /.desk-inner -->
+  </main><!-- /.desk-inner -->
 </div><!-- /.desk -->
 
 <!-- The screen saver. Hidden until the desk has been still for the chosen wait. -->
@@ -4551,7 +4648,9 @@ advertising in London and Hong Kong.
     lab:  { wf: 0.46, wmin: 340, wmax: 620, x: 'right', yf: 0.07, clearOf: 'hero' },
     /* README lands where the Lab used to: beside the hero, clear of its headline. */
     about: { wf: 0.40, wmin: 380, wmax: 520, x: 'right', yf: 0.07, clearOf: 'hero' },
-    work: { wf: 0.52, wmin: 360, wmax: 700, x: 'mid',   yf: 0.44 }
+    /* High on the desk. At 0.44 on a 768px screen the list was clipped by the
+       bottom of the viewport and the last case study sat under the fold. */
+    work: { wf: 0.52, wmin: 360, wmax: 700, x: 'mid',   yf: 0.04 }
   };
 
   function fitWidth(win, pref) {
@@ -4605,8 +4704,8 @@ advertising in London and Hong Kong.
   }
 
   /* Windows are this site's pages, so analytics would only ever see one of them.
-     Report the ones a person actually opened: landing() opens two by itself,
-     and the load already counted as a view. */
+     Report the ones a person actually opened: landing() opens About me by
+     itself, and the load already counted as a view. */
   /* Analytics builds its page path from the URL's path and drops the fragment,
      so reporting '#lab/spliteasy' filed every window under one row for the desk
      — which reads as nothing being tracked at all. The slug is reported as a
@@ -4904,6 +5003,10 @@ advertising in London and Hong Kong.
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') { return; }
+    /* A modal dialog (the image lightbox) consumes Escape itself. Closing the
+       window underneath it in the same keypress would dismiss both. */
+    var lb = document.getElementById('lightbox');
+    if (lb && lb.open) { return; }
     var win = topWindow();
     if (win && win.getAttribute('data-win') !== 'hero') { closeWin(win); }
   });
@@ -5671,7 +5774,7 @@ advertising in London and Hong Kong.
       ['2021', 'QVC',
        'Product design on video streaming — livestreaming, forums, onboarding. The first live event drew 32% of the user base.', 2800,
        'Of the viewers who came, 13% asked questions live and 74% used the hearts.'],
-      ['2022', 'JP Morgan & Chase',
+      ['2022', 'J.P. Morgan',
        'Senior product designer in Payments. In-car payments, merchant onboarding, SEPA checkout, SmartPay, Pay by Bank.', 3160,
        'Design systems built on Google Automotive OS components, shown at CES in 2024 and 2025.'],
       ['2023–2025', 'Nielsen Norman Group',
@@ -5687,8 +5790,8 @@ advertising in London and Hong Kong.
        'Hoops, silks and trapeze since summer 2024 — and design guidelines for @buddhist.connected.hk since that March.', 4800,
        'Hoop, silks and trapeze — all three.'],
       ['Now', 'The Lab',
-       'Eleven side projects, designed and built alone: fintech, travel, health and wellbeing, everyday tools, and AI agent orchestration.', 5250,
-       'Two of them are on the open web; the rest run on her own machine.']
+       'Side projects, designed and built alone: fintech, travel, health and wellbeing, everyday tools, and AI agent orchestration.', 5250,
+       'Some are on the open web; others run on her own machine.']
     ];
 
     var NPCS = [
@@ -5697,7 +5800,7 @@ advertising in London and Hong Kong.
       { spr: 'aerial', x: 4600, name: 'The Aerialist',
         lines: ['Hoops, silks, trapeze. Since 2024.', 'The bowls came back from Nepal with her.', 'The desk was never the whole story.'] },
       { spr: 'bot', x: 5120, name: 'Agent 04',
-        lines: ['Planner, coder, tester, then me.', 'Eleven things live in this chapter.', 'I review. I do not sleep.'] }
+        lines: ['Planner, coder, tester, then me.', 'The side projects live in this chapter.', 'I review. I do not sleep.'] }
     ];
 
     var Q = {
@@ -9758,9 +9861,9 @@ advertising in London and Hong Kong.
 
     var VOLUMES = [
       { id: 'work',   name: 'CLIENT WORK', cap: 'Client Work', label: 'Client Work\nJPM · QVC · BT', colour: '#ff5d3b', tint: '#ffd2c6', win: 'work',   count: '.row-name', sub: 'Three case studies and a hackathon.' },
-      { id: 'lab',    name: 'THE LAB',     cap: 'The Lab', label: 'The Lab\ncurrently building', colour: '#146b58', tint: '#b9e8dc', win: 'lab',    count: '.row-name', sub: 'Eleven things being built, most of them at once.' },
+      { id: 'lab',    name: 'THE LAB',     cap: 'The Lab', label: 'The Lab\ncurrently building', colour: '#146b58', tint: '#b9e8dc', win: 'lab',    count: '.row-name', sub: 'Side projects, designed and built on this desk.' },
       { id: 'beyond', name: 'PASTIME',     cap: 'Pastime', label: 'Pastime\n2024 –', colour: '#f2c31a', tint: '#ffe6a3', win: 'beyond', count: '.beyond > li:not([hidden])', sub: 'What happens with the rest of the week.' },
-      { id: 'resume', name: 'RÉSUMÉ',      cap: 'Résumé', label: 'Résumé\nSenior PD', colour: '#8f9cf0', tint: '#c8cdf5', win: 'resume', count: 'h3', sub: 'Senior Product Designer, JP Morgan & Chase.' },
+      { id: 'resume', name: 'RÉSUMÉ',      cap: 'Résumé', label: 'Résumé\nSenior PD', colour: '#8f9cf0', tint: '#c8cdf5', win: 'resume', count: 'h3', sub: 'Senior Product Designer, J.P. Morgan.' },
       { id: 'trash',  name: 'TRASH',       cap: 'Trash', label: 'Trash\nwrite-protected', colour: '#9C978C', tint: '#DCD9CF', win: 'trash',  count: '.trash-file', locked: true, sub: 'Write-protected. Everything on it comes back anyway.' }
     ];
 
@@ -10199,11 +10302,10 @@ advertising in London and Hong Kong.
   function landing() {
     var hash = (location.hash || '').replace('#', '');
     if (applyHash(hash)) { return; }
-    /* About me on every screen; on a desktop the README beside it — the two
-       things a first visit should read, and nothing that needs clicking. */
+    /* About me only. README.txt says the same things and used to open beside
+       it; it stays on the desk as an icon. */
     suppressHash = true;
     openWin('hero', null);
-    if (!isMobile()) { openWin('about', null); }
     suppressHash = false;
   }
 
@@ -10279,6 +10381,72 @@ advertising in London and Hong Kong.
   window.addEventListener('orientationchange', function () { pinTop(500); });
 }());
 </script>
+
+<!-- lightbox:start -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <div class="win-bar">
+    <button type="button" class="win-close" data-lightbox-close aria-label="Close enlarged image"></button>
+    <span class="win-title">Image</span>
+    <span class="spacer" aria-hidden="true"></span>
+  </div>
+  <figure class="lightbox-fig">
+    <img alt="" data-lightbox-img>
+    <figcaption data-lightbox-cap hidden></figcaption>
+  </figure>
+</dialog>
+<script>
+/* Click a case-study figure to see it larger. Esc and the close box dismiss
+   it; the native dialog traps focus. Without this script the same pictures
+   are ordinary images. */
+(function () {
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || typeof dlg.showModal !== 'function') { return; }
+  var pic = dlg.querySelector('[data-lightbox-img]');
+  var cap = dlg.querySelector('[data-lightbox-cap]');
+  var last = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.doc-figure img, .doc-gallery img, img.doc-hero'), function (el) {
+    if (el.closest('a.enlarge') || el.closest('#lightbox')) { return; }
+    var a = document.createElement('a');
+    a.className = 'enlarge';
+    a.href = el.getAttribute('src');
+    var label = document.createElement('span');
+    label.className = 'enlarge-label';
+    label.textContent = 'Enlarge';
+    el.parentNode.insertBefore(a, el);
+    a.appendChild(label);
+    a.appendChild(el);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.enlarge');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    var img = a.querySelector('img');
+    if (!img) { return; }
+    e.preventDefault();
+    last = a;
+    pic.src = img.currentSrc || img.src;
+    pic.alt = img.alt || '';
+    var figure = a.closest('figure');
+    var fc = figure && figure.querySelector('figcaption');
+    var text = fc ? fc.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!text) { text = img.alt || ''; }
+    cap.textContent = text;
+    cap.hidden = !text;
+    dlg.showModal();
+  });
+
+  dlg.querySelector('[data-lightbox-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+  dlg.addEventListener('close', function () {
+    pic.removeAttribute('src');
+    if (last) {
+      try { last.focus({ preventScroll: true }); } catch (err) { last.focus(); }
+    }
+  });
+}());
+</script>
+<!-- lightbox:end -->
 
 </body>
 </html>
